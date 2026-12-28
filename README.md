@@ -2,24 +2,30 @@
 
 ### An Intelligent Study Monitoring & Exam Activity Detection Platform
 
-\<p align="center">   \<strong>Focus Better. Study Smarter. Monitor Intelligently.\</strong> \</p>
+<p align="center">
+  <strong>Focus Better. Study Smarter. Monitor Intelligently.</strong>
+</p>
 
-\<p align="center">   Python · Streamlit · OpenCV · Computer Vision · SQLite \</p>
+<p align="center">
+  Python · Streamlit · OpenCV · Computer Vision · SQLite
+</p>
 
 ---
 
 ## 🌐 About the Project
 
-**AI Study Focus Tracker** is a browser-based AI-powered monitoring platform designed to help students understand their study habits and support activity monitoring during online examinations.
+**AI Study Focus Tracker** is an AI-powered, browser-based application designed to help students understand their study habits and support activity monitoring during online examinations.
 
-Built using Python and computer vision, the application uses a webcam to analyze facial presence, head movements, and eye activity. It translates visual observations into attention states and monitoring events, presenting the results through an interactive web dashboard.
+Developed using Python and computer vision, the application uses a webcam to analyze facial presence, head movements, and eye activity. It processes video frames in real time and converts visual observations into attention states and monitoring events.
 
-The platform brings together two important use cases:
+The platform combines two important functionalities:
 
 - **Study Focus Monitoring:** Helps students observe their attention patterns during study sessions.
 - **Exam Activity Monitoring:** Identifies selected visual indicators of suspicious activity during examination sessions.
 
-Rather than simply capturing webcam footage, the application processes video frames in real time and converts them into structured session data, attention statistics, and reports.
+The application also provides session tracking, analytics, database management, and downloadable reports through an interactive web interface.
+
+---
 
 ## ✨ Key Features
 
@@ -79,17 +85,17 @@ SQLite integration provides persistent storage for:
 
 ## 🌍 Explore the Web Application
 
-The project provides a web-based interface built with **Streamlit**, allowing users to interact with the monitoring system through a browser.
+The project provides a browser-based interface built with **Streamlit**, allowing users to interact with the monitoring system.
 
 The application is organized into five main sections:
 
-| Section    | Purpose                                     |
-| ---------- | ------------------------------------------- |
-| Dashboard  | Central navigation and application overview |
-| Study Mode | Real-time study attention monitoring        |
-| Exam Mode  | Examination activity monitoring             |
-| Analytics  | Visual summaries of monitoring data         |
-| Reports    | Session history and downloadable reports    |
+| Section | Purpose |
+|---|---|
+| Dashboard | Central navigation and application overview |
+| Study Mode | Real-time study attention monitoring |
+| Exam Mode | Examination activity monitoring |
+| Analytics | Summaries of monitoring data |
+| Reports | Session history and downloadable reports |
 
 ### How the Website Works
 
@@ -97,18 +103,18 @@ The application is organized into five main sections:
 2. The user selects Study Mode or Exam Mode.
 3. The browser requests webcam permission.
 4. Video frames are transmitted to the Python application using WebRTC.
-5. Computer vision components analyze the incoming frames.
+5. Computer vision components analyze incoming frames.
 6. Detected states and events are processed by the monitoring system.
 7. Session information is stored in an SQLite database.
 8. Users can review their monitoring history through Analytics and Reports.
 
-**Local Website Access**
+### Access the Website Locally
 
 When running locally, Streamlit makes the application available at:
 
-`http://localhost:8501`
+**http://localhost:8501**
 
-The application currently runs locally. A public deployment URL can be added here once hosting is configured.
+The application currently runs locally. A public deployment link can be added after hosting is configured.
 
 ---
 
@@ -117,64 +123,64 @@ The application currently runs locally. A public deployment URL can be added her
 The application follows a modular architecture that separates computer vision, session management, database operations, and the web interface.
 
 ```text
-              USER
-                |
-                v
-        STREAMLIT WEB APP
-                |
-        +-------+-------+
-        |               |
-        v               v
-    STUDY MODE       EXAM MODE
-        |               |
-        +-------+-------+
-                |
-                v
-          WEBRTC VIDEO
-                |
-                v
-       COMPUTER VISION
-                |
-        +-------+--------+
-        |       |        |
-        v       v        v
-      FACE    HEAD     EYE
-    DETECTION POSE   MONITORING
-        |       |        |
-        +-------+--------+
-                |
-                v
-       ATTENTION & EVENT
-          PROCESSING
-                |
-                v
-        SESSION MANAGER
-                |
-                v
-          SQLITE DATABASE
-                |
-        +-------+--------+
-        |                |
-        v                v
-     ANALYTICS         REPORTS
-                         |
-                    PDF / CSV
+                  USER
+                    |
+                    v
+             STREAMLIT WEB APP
+                    |
+           +--------+--------+
+           |                 |
+           v                 v
+       STUDY MODE         EXAM MODE
+           |                 |
+           +--------+--------+
+                    |
+                    v
+              WEBRTC VIDEO
+                    |
+                    v
+             COMPUTER VISION
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+        FACE      HEAD       EYE
+      DETECTION   POSE    MONITORING
+          |         |         |
+          +---------+---------+
+                    |
+                    v
+          ATTENTION & EVENT
+              PROCESSING
+                    |
+                    v
+             SESSION MANAGER
+                    |
+                    v
+             SQLITE DATABASE
+                    |
+              +-----+-----+
+              |           |
+              v           v
+           ANALYTICS    REPORTS
+                           |
+                       PDF / CSV
 ```
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Technology       | Application                            |
-| ---------------- | -------------------------------------- |
-| Python           | Core programming language              |
-| Streamlit        | Interactive web application            |
-| OpenCV           | Image and video frame processing       |
-| MediaPipe        | Facial landmark-based processing       |
+| Technology | Application |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| OpenCV | Image and video frame processing |
+| MediaPipe | Facial landmark-based processing |
 | Streamlit-WebRTC | Real-time browser webcam communication |
-| SQLite           | Persistent session and event storage   |
-| Pandas           | Data handling and analysis             |
-| ReportLab        | PDF report generation                  |
+| SQLite | Persistent session and event storage |
+| Pandas | Data handling and analysis |
+| ReportLab | PDF report generation |
 
 ---
 
@@ -261,7 +267,7 @@ streamlit run app.py
 
 Open the local application in your browser:
 
-`http://localhost:8501`
+**http://localhost:8501**
 
 Allow webcam access when prompted.
 
@@ -269,17 +275,17 @@ Allow webcam access when prompted.
 
 ## 🔍 Core Functional Workflow
 
-**Study Monitoring**
+### Study Monitoring
 
-Webcam frames → Face detection → Head-pose estimation → Eye monitoring → Attention processing → Session statistics.
+Webcam Frames → Face Detection → Head-Pose Estimation → Eye Monitoring → Attention Processing → Session Statistics.
 
-**Exam Monitoring**
+### Exam Monitoring
 
-Webcam frames → Face detection → Face-count verification → Head-direction analysis → Event tracking → Exam session reports.
+Webcam Frames → Face Detection → Face-Count Verification → Head-Direction Analysis → Event Tracking → Exam Session Reports.
 
-**Data and Reporting**
+### Data and Reporting
 
-Session management → SQLite storage → Analytics → PDF and CSV generation.
+Session Management → SQLite Storage → Analytics → PDF and CSV Generation.
 
 ---
 
@@ -288,7 +294,7 @@ Session management → SQLite storage → Analytics → PDF and CSV generation.
 - Webcam access requires browser permission.
 - The current application stores session metadata, attention statistics, and detected events in SQLite.
 - The current implementation does not save webcam video recordings.
-- Attention estimates and visual event detections are indicators, not definitive judgments of a person's concentration or examination integrity.
+- Attention estimates and visual event detections are indicators, not definitive judgments of concentration or examination integrity.
 - The application should be used with appropriate user awareness and consent.
 
 ---
@@ -301,30 +307,4 @@ Potential directions for further development include:
 - User authentication and personalized dashboards.
 - Long-term study performance analysis.
 - Advanced attention trend visualization.
-- Improved detection robustness across lighting and camera conditions.
-- Secure cloud database integration.
-- Personalized study recommendations.
-
----
-
-## 🎯 Project Objective
-
-The goal of this project is to explore how artificial intelligence and computer vision can be applied to everyday learning environments.
-
-By combining real-time visual processing, structured session tracking, and interactive reporting, the AI Study Focus Tracker demonstrates a practical application of computer vision beyond traditional image classification.
-
----
-
-## 👩‍💻 Author
-
-**Meghana Nallamothu**
-
-AI Study Focus Tracker
-Python | Artificial Intelligence | Computer Vision | Web Development
-
-**GitHub Repository:**
-[https://github.com/meghana-nav/AI-Study-Focus-Tracker](https://github.com/meghana-nav/AI-Study-Focus-Tracker)
-
----
-
-\<p align="center">   \<strong>Built with Python, Computer Vision, and a Focus on Smarter Learning. 🎯\</strong> \</p>
+- Improved detection robustness

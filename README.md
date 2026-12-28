@@ -1,6 +1,8 @@
 # 🎯 AI Study Focus Tracker
 
-### An Intelligent Study Monitoring & Exam Activity Detection Platform
+<h1 align="center">AI Study Focus Tracker</h1>
+
+<h3 align="center">An Intelligent Study Monitoring & Exam Activity Detection Platform</h3>
 
 <p align="center">
   <strong>Focus Better. Study Smarter. Monitor Intelligently.</strong>
@@ -112,7 +114,9 @@ The application is organized into five main sections:
 
 When running locally, Streamlit makes the application available at:
 
-**http://localhost:8501**
+<p align="center">
+  <strong>http://localhost:8501</strong>
+</p>
 
 The application currently runs locally. A public deployment link can be added after hosting is configured.
 
@@ -307,4 +311,36 @@ Potential directions for further development include:
 - User authentication and personalized dashboards.
 - Long-term study performance analysis.
 - Advanced attention trend visualization.
-- Improved detection robustness
+- Improved detection robustness across lighting and camera conditions.
+- Secure cloud database integration.
+- Personalized study recommendations.
+
+---
+
+## 🎯 Project Objective
+
+The goal of this project is to explore how artificial intelligence and computer vision can be applied to everyday learning environments.
+
+By combining real-time visual processing, structured session tracking, and interactive reporting, the AI Study Focus Tracker demonstrates a practical application of computer vision beyond traditional image classification.
+
+---
+
+## 👩‍💻 About the Developer
+
+<h2 align="center">Meghana Nallamothu</h2>
+
+<p align="center">
+  <strong>Python Developer | Artificial Intelligence | Computer Vision | Web Development</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/meghana-nav">
+    GitHub Profile
+  </a>
+</p>
+
+---
+
+<p align="center">
+  <strong>Built with Python, Computer Vision, and a Focus on Smarter Learning. 🎯</strong>
+</p>

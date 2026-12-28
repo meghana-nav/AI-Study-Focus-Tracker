@@ -1,0 +1,8 @@
+opencv-python
+mediapipe
+numpy
+pandas
+streamlit
+plotly
+scikit-learn
+streamlit-webrtc

@@ -13,7 +13,10 @@
 </p>
 
 ---
+## 🚀 Live Demo
 
+Try the application here:
+https://ai-study-focus-tracker-hj4u5qxjudscthkgjztpbz.streamlit.app/
 ## 🌐 About the Project
 
 **AI Study Focus Tracker** is an AI-powered, browser-based application designed to help students understand their study habits and support activity monitoring during online examinations.

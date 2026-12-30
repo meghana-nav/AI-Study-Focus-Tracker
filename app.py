@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from collections import defaultdict
 from io import BytesIO, StringIO
 import csv
+import uuid
 
 import streamlit as st
 from streamlit_webrtc import webrtc_streamer
@@ -52,6 +53,11 @@ def initialize_state(key, default_value):
         st.session_state[key] = default_value
 
 
+# Unique ID for each visitor's Streamlit session
+initialize_state("visitor_id", str(uuid.uuid4()))
+
+visitor_id = st.session_state.visitor_id
+
 initialize_state("page", "Dashboard")
 
 initialize_state("study_manager", SessionManager())
@@ -80,7 +86,8 @@ def start_database_session(mode):
 
     return db.create_session(
         mode,
-        current_timestamp()
+        current_timestamp(),
+        visitor_id
     )
 
 
@@ -197,10 +204,7 @@ def create_pdf_report(session, events, attention):
         ["Mode", str(session["mode"])],
         ["Start Time", str(session.get("start_time") or "Not available")],
         ["End Time", str(session.get("end_time") or "Not available")],
-        [
-            "Duration",
-            format_duration(session.get("duration_seconds"))
-        ],
+        ["Duration", format_duration(session.get("duration_seconds"))],
         ["Total Events", str(len(events))]
     ]
 
@@ -220,8 +224,6 @@ def create_pdf_report(session, events, attention):
 
     content.append(session_table)
     content.append(Spacer(1, 15))
-
-    # EVENTS
 
     content.append(
         Paragraph(
@@ -271,8 +273,6 @@ def create_pdf_report(session, events, attention):
         )
 
     content.append(Spacer(1, 15))
-
-    # ATTENTION
 
     content.append(
         Paragraph(
@@ -392,7 +392,7 @@ if page == "Dashboard":
         "Your personal study productivity dashboard"
     )
 
-    sessions = db.get_sessions()
+    sessions = db.get_sessions(visitor_id)
 
     total_sessions = len(sessions)
 
@@ -409,11 +409,6 @@ if page == "Dashboard":
     total_study_time = sum(
         s["duration_seconds"] or 0
         for s in study_sessions
-    )
-
-    total_exam_time = sum(
-        s["duration_seconds"] or 0
-        for s in exam_sessions
     )
 
     col1, col2, col3, col4 = st.columns(4)
@@ -786,7 +781,7 @@ elif page == "Analytics":
         "Understand your study habits and exam monitoring history."
     )
 
-    sessions = db.get_sessions()
+    sessions = db.get_sessions(visitor_id)
 
     if not sessions:
 
@@ -993,7 +988,7 @@ elif page == "Reports":
         "attention statistics and monitoring events."
     )
 
-    sessions = db.get_sessions()
+    sessions = db.get_sessions(visitor_id)
 
     if not sessions:
 
@@ -1002,10 +997,6 @@ elif page == "Reports":
         )
 
     else:
-
-        # ---------------------------------
-        # OVERALL REPORT SUMMARY
-        # ---------------------------------
 
         st.subheader("Overall Report Summary")
 
@@ -1048,10 +1039,6 @@ elif page == "Reports":
 
         st.divider()
 
-        # ---------------------------------
-        # EXPORT SESSION HISTORY
-        # ---------------------------------
-
         st.subheader("Export Session History")
 
         sessions_csv = convert_to_csv(sessions)
@@ -1065,10 +1052,6 @@ elif page == "Reports":
 
         st.divider()
 
-        # ---------------------------------
-        # COMPLETE SESSION HISTORY
-        # ---------------------------------
-
         st.subheader("Complete Session History")
 
         st.dataframe(
@@ -1078,10 +1061,6 @@ elif page == "Reports":
         )
 
         st.divider()
-
-        # ---------------------------------
-        # SELECT INDIVIDUAL SESSION
-        # ---------------------------------
 
         st.subheader("Generate Individual Session Report")
 
@@ -1111,10 +1090,6 @@ elif page == "Reports":
         events = db.get_session_events(selected_id)
 
         attention = db.get_session_attention(selected_id)
-
-        # ---------------------------------
-        # SESSION OVERVIEW
-        # ---------------------------------
 
         st.divider()
 
@@ -1159,10 +1134,6 @@ elif page == "Reports":
                 or "Not available"
             )
 
-        # ---------------------------------
-        # ATTENTION ANALYSIS
-        # ---------------------------------
-
         st.divider()
 
         st.subheader("Attention Analysis")
@@ -1204,10 +1175,6 @@ elif page == "Reports":
             st.info(
                 "No attention statistics were saved for this session."
             )
-
-        # ---------------------------------
-        # EVENT ANALYSIS
-        # ---------------------------------
 
         st.divider()
 
@@ -1258,10 +1225,6 @@ elif page == "Reports":
             st.success(
                 "No monitoring events were recorded in this session."
             )
-
-        # ---------------------------------
-        # PDF REPORT
-        # ---------------------------------
 
         st.divider()
 

@@ -27,7 +27,8 @@ class DatabaseManager:
                     mode TEXT NOT NULL,
                     start_time TEXT NOT NULL,
                     end_time TEXT,
-                    duration_seconds REAL DEFAULT 0
+                    duration_seconds REAL DEFAULT 0,
+                    visitor_id TEXT
                 )
             """)
 
@@ -52,18 +53,32 @@ class DatabaseManager:
                 )
             """)
 
+            # Update existing databases safely
+            cursor.execute("PRAGMA table_info(sessions)")
+            columns = [column["name"] for column in cursor.fetchall()]
+
+            if "visitor_id" not in columns:
+                cursor.execute("""
+                    ALTER TABLE sessions
+                    ADD COLUMN visitor_id TEXT
+                """)
+
             connection.commit()
 
-    def create_session(self, mode, start_time):
+    def create_session(self, mode, start_time, visitor_id):
 
         with self.get_connection() as connection:
 
             cursor = connection.cursor()
 
             cursor.execute("""
-                INSERT INTO sessions (mode, start_time)
-                VALUES (?, ?)
-            """, (mode, start_time))
+                INSERT INTO sessions (
+                    mode,
+                    start_time,
+                    visitor_id
+                )
+                VALUES (?, ?, ?)
+            """, (mode, start_time, visitor_id))
 
             return cursor.lastrowid
 
@@ -138,14 +153,15 @@ class DatabaseManager:
                     VALUES (?, ?, ?)
                 """, (session_id, state, percentage))
 
-    def get_sessions(self):
+    def get_sessions(self, visitor_id):
 
         with self.get_connection() as connection:
 
             rows = connection.execute("""
                 SELECT * FROM sessions
+                WHERE visitor_id = ?
                 ORDER BY id DESC
-            """).fetchall()
+            """, (visitor_id,)).fetchall()
 
             return [dict(row) for row in rows]
 
